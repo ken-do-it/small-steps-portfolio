@@ -1,0 +1,74 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Android upload signing secrets — never commit
+/android/key.properties
+/android/app/upload-keystore.jks
+*.jks
+*.keystore
+
+# Release artifacts. The shipped .aab bundles are large (about 57MB each) and are
+# archived outside this repository; releases are identified by git tags instead.
+# Everything else under release/ is documentation and store assets, so it stays
+# tracked.
+*.aab
+
+# Local analysis/IDE caches (regenerated automatically)
+.dart-local/
+.idea.gradle-import-backup-*/
+
+# Portfolio publication exclusions
+.env*
+!.env.example
+local_docs/
+release/
+play_console/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.aab
+*.apk
