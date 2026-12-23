@@ -1,44 +1,31 @@
 # Small Steps · 작은 발자국
 
-**일정과 성장 미션을 구분하는 Flutter 할 일·다이어리 앱**
+[이기진 · Kijin Lee](https://github.com/ken-do-it) · [한국어 포트폴리오](https://kenjustdoit.com/#/project/steps) · [English portfolio](https://kenjustdoit.com/en/#/project/steps)
 
-[Kijin Lee / 이기진](https://github.com/ken-do-it) · Android closed testing · Source snapshot: `1.3.6+36`
+## 일정을 미션으로 바꿀 때 · When an event becomes a mission
 
-## Product idea
+항공편이나 휴가까지 성장 목표로 기록되지 않도록 사용자가 선택한 일정만 미션으로 바꾸게 했습니다. 반복 항목이 중복 표시됐을 때는 기기와 서버의 항목 수 차이를 보고하고 Android 수정 빌드에서 같은 증상이 사라졌는지 확인했습니다.
 
-할 일을 기록하고 작은 성장을 돌아보는 앱입니다. 캘린더에 들어온 모든 일정이 성장 목표는 아니라는 점을 중요하게 생각했습니다. 여행이나 휴가 일정은 일정으로 유지하고, 사용자가 원할 때 미션으로 전환하는 방향을 선택했습니다.
+I chose an explicit conversion step because a flight or holiday isn’t necessarily a personal goal. When recurring items appeared twice, I reported the mismatch between device and server counts and checked the fix on Android. AI tools helped implement and debug the changes. My device check covered that specific symptom.
 
-## My role & AI assistance
+- [Calendar integration](lib/cloud_account.dart#L306) → [일정 선택 · Create a mission](lib/main.dart#L2151) · 이미 연결된 이벤트 ID를 확인합니다. The app checks whether the event is already linked before creating a task.
+- [중복 처리 · Duplicate IDs](lib/main.dart#L1352-L1401) · 같은 ID의 항목을 병합하고 원본을 백업하는 경로입니다. Follow conflict resolution and the on-device backup of duplicate data.
 
-개인 프로젝트의 목적과 동작 규칙을 정하고, 실제 Android 앱을 사용하며 오류를 보고하고 수정 결과를 확인했습니다. ChatGPT·Claude·Codex가 코드 생성과 디버깅에 상당 부분 참여했습니다.
+[공개 범위 · Source snapshot](PUBLICATION.md) · [소개 사이트 · Website repository](https://github.com/ken-do-it/small-steps-app)
 
-I used AI to help implement the app, while defining requirements, challenging proposals that did not fit the product, and checking fixes on the device. This portfolio does not claim that all code was independently hand-written.
+아래 실행 안내는 공개용 Flutter 소스 기준입니다. The setup below applies to the curated Flutter snapshot, separate from the store release pipeline.
 
-## Decision 1: schedules are not automatically goals
+## 선택 기준 · Why opt in?
 
-- **문제:** 캘린더의 비행·휴가 같은 일정까지 할 일로 들어오면 성장 기록의 의미가 흐려집니다.
-- **검토한 대안:** 규칙으로 자동 분류하기, AI로 분류하기, 사용자가 다시 입력하기.
-- **판단:** 규칙은 예외가 많고, AI는 비용·지연·복잡도를 더하며, 재입력은 사용자 부담이 큽니다.
-- **선택:** 일정과 미션을 구분하고 필요한 일정만 선택적으로 미션으로 전환합니다.
-- **설명할 코드:** `lib/main.dart`의 일정 표시와 미션 전환 흐름, `lib/cloud_account.dart`의 캘린더 연동 경계.
+규칙으로 일정을 자동 분류하면 예외가 많고, AI 분류는 비용과 대기 시간이 늘어납니다. 매번 다시 입력할 필요 없이 기존 일정에서 미션을 만드는 방식을 택했습니다.
 
-## Decision 2: duplicate items after sync
+Rules struggled with exceptions, and an AI classifier would add cost and latency. Letting people choose an existing event avoids making them type it again.
 
-- **문제:** 앱에서 보이는 반복 항목 수와 서버의 항목 수가 달랐습니다.
-- **내가 한 일:** 실제 증상을 보고하고, 이전 삭제 작업의 범위를 설명해 원인 추정을 바로잡았습니다.
-- **AI가 도운 구현:** 같은 ID의 항목 중복 제거와 동기화 진단 정보 추가.
-- **확인:** 수정된 build 35를 업로드하고 중복 문제가 해결되었음을 실제 사용으로 확인했습니다. 이후 릴리스 빌드에서 진단 표시를 숨기는 변경이 포함되었습니다.
-- **한계:** 이 확인이 모든 동기화 충돌 상황을 검증했다는 뜻은 아닙니다.
+## Android 동기화 확인 · Checking sync on Android
 
-## Code review map
+ChatGPT, Claude, Codex가 코드 작성과 디버깅에 상당 부분 참여했습니다. 저는 이전 삭제 작업의 범위를 설명해 원인 추정을 바로잡고, 빌드 35를 기기에서 사용해 중복 표시가 사라진 것을 확인했습니다. 공개 소스는 이후 버전인 `1.3.6+36`입니다.
 
-| Area | Entry point |
-|---|---|
-| App UI, tasks, recurrence and growth experience | `lib/main.dart` |
-| Accounts, calendar and cloud integration | `lib/cloud_account.dart` |
-| Database ownership and conflict rules | `supabase/migrations/` |
-| Server-side account deletion and token refresh | `supabase/functions/` |
-| Existing automated checks | `test/`, `supabase/tests/` |
+I clarified which items had been deleted during debugging and checked the fix in build 35. The public snapshot is version `1.3.6+36`. The original app repository remains private.
 
 ## Stack
 
