@@ -1,12 +1,29 @@
 # Small Steps · 작은 발자국
 
-[이기진 · Kijin Lee](https://github.com/ken-do-it) · [한국어 포트폴리오](https://kenjustdoit.com/#/project/steps) · [English portfolio](https://kenjustdoit.com/en/#/project/steps)
+[이기진 · Kijin Lee](https://github.com/ken-do-it) · [이력서](https://kenjustdoit.com/#/resume) · [Resume](https://kenjustdoit.com/en/#/resume) · [한국어 사례](https://kenjustdoit.com/#/project/steps) · [Case study](https://kenjustdoit.com/en/#/project/steps) · [코드 · Code](https://github.com/ken-do-it/small-steps-portfolio/blob/main/lib/main.dart#L2151) · [kenjustdoitkr@gmail.com](mailto:kenjustdoitkr@gmail.com)
+
+**2026년 9월 Google Play 비공개 테스트** · 개인 Flutter 앱 · 일정 전환 방식 설계와 Android 동기화 수정 검증
+
+**Google Play closed testing in September 2026** · Personal Flutter app · Designed the calendar workflow and verified a sync fix on Android
+
+[Run 3 widget tests](./TESTING.md) · [위젯 테스트 3개 실행](./TESTING.ko.md)
+
+<!-- career-links -->
+## 공개 코드에서 확인할 부분 · In the public snapshot
+
+### [중복 할 일 처리 / Duplicate tasks](https://github.com/ken-do-it/small-steps-portfolio/blob/main/lib/main.dart#L1352-L1401)
+
+제목이 같은 별개의 할 일을 지우지 않도록 같은 ID를 가진 항목만 병합합니다. 저는 동기화 전후의 상태와 반복 일정 삭제 범위를 전달하고 Android 빌드 35에서 중복이 사라진 것을 확인했습니다.
+
+The fix merges only entries with the same ID, preserving distinct tasks with identical titles. I reported the sync state and which occurrences I had deleted, then verified the fix on Android build 35.
+
+<!-- career-links -->
 
 ## 일정을 미션으로 바꿀 때 · When an event becomes a mission
 
-항공편이나 휴가까지 성장 목표로 기록되지 않도록 사용자가 선택한 일정만 미션으로 바꾸게 했습니다. 반복 항목이 중복 표시됐을 때는 기기와 서버의 항목 수 차이를 보고하고 Android 수정 빌드에서 같은 증상이 사라졌는지 확인했습니다.
+항공편이나 휴가도 캘린더에 표시되지만 목표에 포함할지는 사용자에게 맡겼습니다. 사용자가 선택한 일정만 미션이 되고, 이미 연결된 일정은 ID로 확인합니다.
 
-I chose an explicit conversion step because a flight or holiday isn’t necessarily a personal goal. When recurring items appeared twice, I reported the mismatch between device and server counts and checked the fix on Android. AI tools helped implement and debug the changes. My device check covered that specific symptom.
+Flights and holidays still appear on the calendar. Users decide which events count as goals, and the app checks the event ID before adding a mission.
 
 - [Calendar integration](lib/cloud_account.dart#L306) → [일정 선택 · Create a mission](lib/main.dart#L2151) · 이미 연결된 이벤트 ID를 확인합니다. The app checks whether the event is already linked before creating a task.
 - [중복 처리 · Duplicate IDs](lib/main.dart#L1352-L1401) · 같은 ID의 항목을 병합하고 원본을 백업하는 경로입니다. Follow conflict resolution and the on-device backup of duplicate data.
@@ -23,9 +40,9 @@ Rules struggled with exceptions, and an AI classifier would add cost and latency
 
 ## Android 동기화 확인 · Checking sync on Android
 
-ChatGPT, Claude, Codex가 코드 작성과 디버깅에 상당 부분 참여했습니다. 저는 이전 삭제 작업의 범위를 설명해 원인 추정을 바로잡고, 빌드 35를 기기에서 사용해 중복 표시가 사라진 것을 확인했습니다. 공개 소스는 이후 버전인 `1.3.6+36`입니다.
+삭제 당시 ‘이후 일정’을 선택한 점을 추가로 전달해 재현 조건을 좁혔습니다. 기기에서 확인한 빌드는 35이며 공개 소스는 이후 버전인 `1.3.6+36`입니다. 구현과 디버깅에는 AI 도구의 도움을 폭넓게 받았습니다.
 
-I clarified which items had been deleted during debugging and checked the fix in build 35. The public snapshot is version `1.3.6+36`. The original app repository remains private.
+I narrowed down the steps by clarifying that I had selected future occurrences when deleting a task. I tested build 35 on Android. The public snapshot is a later version, `1.3.6+36`. I used AI tools extensively for implementation and debugging.
 
 ## Stack
 
@@ -44,7 +61,7 @@ flutter run --dart-define=SUPABASE_URL=https://YOUR-DEV-PROJECT.supabase.co --da
 
 Configure your own development Supabase project, database schema, OAuth callback and functions before using account/calendar features. The source callback scheme is `com.smallsteps.tododiary://login-callback`. Server OAuth secrets belong in the server environment, never in Dart defines. Android release signing credentials are not included. A fresh checkout may need the standard Flutter/Android generated tooling to be restored for the installed SDK.
 
-The commands above document the intended checks; this curated snapshot has not yet been compiled or tested with Flutter in the preparation environment.
+The three calendar widget tests passed on the public snapshot with the review tests added. The full suite, platform builds and live integrations were outside this check.
 
 ## Snapshot scope
 
